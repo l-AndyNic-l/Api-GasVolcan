@@ -60,7 +60,7 @@ public class UsuarioControllerTest {
         usuario.setId(1L);
 
         when(usuarioService.login(usuario.getCorreo(), "Password123")).thenReturn(usuario);
-        when(jwtUtil.generateToken(usuario.getId(), usuario.getCorreo(), usuario.getTipo_cliente()))
+        when(jwtUtil.generateToken(usuario.getId(), usuario.getCorreo(), usuario.getTipo_usuario()))
                 .thenReturn("token-de-prueba");
 
         String loginJson = """

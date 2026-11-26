@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.CollectionModel;
@@ -28,6 +29,7 @@ public class VentaController {
     private VentaService ventaService;
 
     @GetMapping
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Obtener todos las ventas",
             description = "Obtiene el listado completo de las ventas"
@@ -40,6 +42,18 @@ public class VentaController {
                             mediaType = "application/json",
                             schema = @Schema(type = "array", implementation = Venta.class)
                     )
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
+                    content = @Content
             )
     })
     public CollectionModel<EntityModel<Venta>> listarVentas() {
@@ -57,6 +71,7 @@ public class VentaController {
     }
 
     @GetMapping("{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Obtener venta",
             description = "Obtiene los detalles de la venta por ID"
@@ -72,20 +87,34 @@ public class VentaController {
                                     name = "Venta encontrada",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "subtotal": 10000,
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00"
+                                            "fechaVenta": "2024-05-20T14:30:00",
+                                            "idUsuario": 1
                                         }
                                     """
                             )
                     )
             ),
+
             @ApiResponse(
                     responseCode = "404",
                     description = "Venta no encontrado",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -106,6 +135,7 @@ public class VentaController {
     }
 
     @PostMapping
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Crear venta",
             description = "Crea una nueva venta en el sistema con los datos proporcionados."
@@ -121,20 +151,28 @@ public class VentaController {
                                     name = "Venta creada",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "subtotal": 10000,
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00"
+                                            "fechaVenta": "2024-05-20T14:30:00",
+                                            "idUsuario": 1
                                         }
                                     """
                             )
                     )
             ),
+
             @ApiResponse(
                     responseCode = "400",
                     description = "Datos de entrada inválidos",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
                     content = @Content
             )
     })
@@ -153,7 +191,8 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00"
+                                            "fechaVenta": "2024-05-20T14:30:00",
+                                            "idUsuario": 1
                                         }
                                 """
                             )
@@ -171,6 +210,7 @@ public class VentaController {
     }
 
     @DeleteMapping("/{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Eliminar venta",
             description = "Elimina una venta del sistema por su ID."
@@ -181,9 +221,22 @@ public class VentaController {
                     description = "Venta eliminada correctamente",
                     content = @Content
             ),
+
             @ApiResponse(
                     responseCode = "404",
                     description = "Venta no encontrada",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -196,6 +249,7 @@ public class VentaController {
     }
 
     @PutMapping("/{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Actualizar venta",
             description = "Actualiza los datos de una venta existente identificada por su ID."
@@ -211,25 +265,40 @@ public class VentaController {
                                     name = "Venta actualizada",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "subtotal": 12590,
                                             "iva": 1900,
                                             "descuento": 680,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00"
+                                            "fechaVenta": "2024-05-20T14:30:00",
+                                            "idUsuario": 1
                                         }
                                     """
                             )
                     )
             ),
+
             @ApiResponse(
                     responseCode = "400",
                     description = "Datos de entrada inválidos",
                     content = @Content
             ),
+
             @ApiResponse(
                     responseCode = "404",
                     description = "Venta no encontrada",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -249,7 +318,8 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 680,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00"
+                                            "fechaVenta": "2024-05-20T14:30:00",
+                                            "idUsuario": 1
                                         }
                                 """
                             )

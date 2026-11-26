@@ -12,6 +12,8 @@ CREATE TABLE usuario (
                          tipo_cliente VARCHAR(255) NOT NULL,
                          frecuencia_compra VARCHAR(255) NOT NULL,
                          local_comercial VARCHAR(255) NOT NULL,
-                         estado_usuario VARCHAR(255) NOT NULL,
+                         nombre_negocio VARCHAR(255),
+                         rubro_negocio VARCHAR(255),
+                         tipo_usuario VARCHAR(255) NOT NULL,
                          CONSTRAINT uk_usuario_correo UNIQUE (correo)
 );

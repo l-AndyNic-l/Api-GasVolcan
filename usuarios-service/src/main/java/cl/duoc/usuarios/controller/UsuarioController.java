@@ -52,9 +52,15 @@ public class UsuarioController {
             ),
             @ApiResponse(
                     responseCode = "401",
-                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
                     content = @Content
             ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
+                    content = @Content
+            )
     })
     public CollectionModel<EntityModel<Usuario>> listarUsuarios() {
         List<Usuario> usuarios = usuarioService.getAll();
@@ -99,7 +105,9 @@ public class UsuarioController {
                                             "tipo_cliente": "Estándar",
                                             "frecuencia_compra": "Semanal",
                                             "local_comercial": "Sucursal Providencia",
-                                            "estado_usuario": "Activo"
+                                            "nombre_negocio": "Duraznito",
+                                            "rubro_negocio": "Almacén",
+                                            "tipo_usuario": "Admin"
                                         }
                                     """
                             )
@@ -110,11 +118,18 @@ public class UsuarioController {
                     description = "Usuario no encontrado",
                     content = @Content
             ),
+
             @ApiResponse(
                     responseCode = "401",
-                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
                     content = @Content
             ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
+                    content = @Content
+            )
     })
     public EntityModel<Usuario> obtenerUsuario(
             @Parameter(description = "ID del usuario a buscar", example = "1", required = true)
@@ -160,7 +175,9 @@ public class UsuarioController {
                                             "tipo_cliente": "Estándar",
                                             "frecuencia_compra": "Semanal",
                                             "local_comercial": "Sucursal Providencia",
-                                            "estado_usuario": "Activo"
+                                            "nombre_negocio": "Duraznito",
+                                            "rubro_negocio": "Almacén",
+                                            "tipo_usuario": "Admin"
                                         }
                                     """
                             )
@@ -200,7 +217,9 @@ public class UsuarioController {
                                   "tipo_cliente": "Estándar",
                                   "frecuencia_compra": "Semanal",
                                   "local_comercial": "Sucursal Providencia",
-                                  "estado_usuario": "Activo"
+                                  "nombre_negocio": "Duraznito",
+                                  "rubro_negocio": "Almacén",
+                                  "tipo_usuario": "Admin"
                                 }
                                 """
                             )
@@ -232,6 +251,18 @@ public class UsuarioController {
             @ApiResponse(
                     responseCode = "404",
                     description = "Usuario no encontrado",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -272,7 +303,9 @@ public class UsuarioController {
                                             "tipo_cliente": "Estándar",
                                             "frecuencia_compra": "Semanal",
                                             "local_comercial": "Sucursal Providencia",
-                                            "estado_usuario": "Activo"
+                                            "nombre_negocio": "Duraznito",
+                                            "rubro_negocio": "Almacén",
+                                            "tipo_usuario": "Admin"
                                         }
                                     """
                             )
@@ -318,7 +351,9 @@ public class UsuarioController {
                                   "tipo_cliente": "Estándar",
                                   "frecuencia_compra": "Semanal",
                                   "local_comercial": "Sucursal Providencia",
-                                  "estado_usuario": "Activo"
+                                  "nombre_negocio": "Duraznito",
+                                  "rubro_negocio": "Almacén",
+                                  "tipo_usuario": "Admin"
                                 }
                                 """
                             )
@@ -356,6 +391,7 @@ public class UsuarioController {
                             )
                     )
             ),
+
             @ApiResponse(
                     responseCode = "401",
                     description = "Credenciales inválidas. El correo no existe o la contraseña es incorrecta.",
@@ -396,7 +432,7 @@ public class UsuarioController {
         String token = jwtUtil.generateToken(
                 usuario.getId(),
                 usuario.getCorreo(),
-                usuario.getTipo_cliente()
+                usuario.getTipo_usuario()
         );
 
         return ResponseEntity.ok(Map.of("token", token));

@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.CollectionModel;
@@ -29,6 +30,7 @@ public class ProductoController {
     private ProductoService productoService;
 
     @GetMapping
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Obtener todos los productos",
             description = "Obtiene el listado completo de los productos"
@@ -41,6 +43,12 @@ public class ProductoController {
                             mediaType = "application/json",
                             schema = @Schema(type = "array", implementation = Producto.class)
                     )
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
             )
     })
     public CollectionModel<EntityModel<Producto>> listarProductos() {
@@ -58,6 +66,7 @@ public class ProductoController {
     }
 
     @GetMapping("{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Obtener producto",
             description = "Obtiene los detalles del producto por ID"
@@ -73,7 +82,7 @@ public class ProductoController {
                                     name = "Producto encontrado",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "sku": "ABS-001",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Abastible 5kg",
@@ -92,6 +101,12 @@ public class ProductoController {
             @ApiResponse(
                     responseCode = "404",
                     description = "Producto no encontrado",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
                     content = @Content
             )
     })
@@ -112,6 +127,7 @@ public class ProductoController {
     }
 
     @PostMapping
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Crear producto",
             description = "Crea un nuevo producto en el sistema con los datos proporcionados."
@@ -127,7 +143,7 @@ public class ProductoController {
                                     name = "Producto creado",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "sku": "ABS-001",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Abastible 5kg",
@@ -143,9 +159,22 @@ public class ProductoController {
                             )
                     )
             ),
+
             @ApiResponse(
                     responseCode = "400",
                     description = "Datos de entrada inválidos",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -187,6 +216,7 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Eliminar producto",
             description = "Elimina un producto del sistema por su ID."
@@ -197,9 +227,22 @@ public class ProductoController {
                     description = "Producto eliminado correctamente",
                     content = @Content
             ),
+
             @ApiResponse(
                     responseCode = "404",
                     description = "Producto no encontrado",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })
@@ -212,6 +255,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
+    @SecurityRequirement(name = "BearerAuth")
     @Operation(
             summary = "Actualizar producto",
             description = "Actualiza los datos de un producto existente identificado por su ID."
@@ -227,7 +271,7 @@ public class ProductoController {
                                     name = "Producto actualizado",
                                     value = """
                                         {
-                                            "id": "1",
+                                            "id": 1,
                                             "sku": "ABS-001",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Lipigas 5kg",
@@ -248,9 +292,22 @@ public class ProductoController {
                     description = "Datos de entrada inválidos",
                     content = @Content
             ),
+
             @ApiResponse(
                     responseCode = "404",
                     description = "Producto no encontrado",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "No autorizado. Debes enviar un token JWT válido en el header Authorization.",
+                    content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
             )
     })

@@ -32,4 +32,7 @@ public class Venta {
     @NotNull(message = "La fecha de venta es obligatoria.")
     @Column(nullable = false)
     private LocalDateTime fechaVenta;
+
+    @NotNull(message = "El id del usuario es obligatorio.")
+    private int idUsuario;
 }

@@ -23,13 +23,13 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(Long userId, String correo, String tipoCliente) {
+    public String generateToken(Long userId, String correo, String tipoUsuario) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + expirationMs);
         return Jwts.builder()
                 .setSubject(correo)
                 .claim("userId", userId)
-                .claim("tipoCliente", tipoCliente)
+                .claim("tipoUsuario", tipoUsuario)
                 .setIssuedAt(now)
                 .setExpiration(expiry)
                 .signWith(getSignKey(), SignatureAlgorithm.HS256)

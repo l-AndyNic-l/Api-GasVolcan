@@ -63,6 +63,9 @@ public class Usuario {
     @NotBlank(message = "El local comercial es obligatorio.")
     private String local_comercial;
 
-    @NotBlank(message = "El estado de usuario es obligatorio.")
-    private String estado_usuario;
+    private String nombre_negocio;
+    private String rubro_negocio;
+
+    @NotBlank(message = "El tipo de usuario es obligatorio.")
+    private String tipo_usuario;
 }
