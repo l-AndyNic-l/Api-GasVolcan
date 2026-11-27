@@ -51,4 +51,7 @@ public class Producto {
     private String formato;
 
     private String informacion_adicional;
+
+    @NotBlank(message = "La imagen es obligatoria.")
+    private String img;
 }

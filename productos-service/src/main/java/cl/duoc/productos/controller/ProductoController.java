@@ -92,7 +92,8 @@ public class ProductoController {
                                             "stock": 10,
                                             "despacho": "Domicilio",
                                             "formato": "Cilindro individual",
-                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador."
+                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador.",
+                                            "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCpDhdGsxa3O9DjfbGhJurKlWMViJB1p8PlRS9YRsjrw&s=10"
                                         }
                                     """
                             )
@@ -153,7 +154,8 @@ public class ProductoController {
                                             "stock": 10,
                                             "despacho": "Domicilio",
                                             "formato": "Cilindro individual",
-                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador."
+                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador.",
+                                            "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCpDhdGsxa3O9DjfbGhJurKlWMViJB1p8PlRS9YRsjrw&s=10"
                                         }
                                     """
                             )
@@ -198,7 +200,8 @@ public class ProductoController {
                                             "stock": 10,
                                             "despacho": "Domicilio",
                                             "formato": "Cilindro individual",
-                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador."
+                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador.",
+                                            "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCpDhdGsxa3O9DjfbGhJurKlWMViJB1p8PlRS9YRsjrw&s=10"
                                         }
                                 """
                             )
@@ -281,7 +284,8 @@ public class ProductoController {
                                             "stock": 10,
                                             "despacho": "Domicilio",
                                             "formato": "Cilindro individual",
-                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador."
+                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador.",
+                                            "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCpDhdGsxa3O9DjfbGhJurKlWMViJB1p8PlRS9YRsjrw&s=10"
                                         }
                                     """
                             )
@@ -332,7 +336,8 @@ public class ProductoController {
                                             "stock": 10,
                                             "despacho": "Domicilio",
                                             "formato": "Cilindro individual",
-                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador."
+                                            "informacion_adicional": "Envase retornable. No incluye manguera ni regulador.",
+                                            "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCpDhdGsxa3O9DjfbGhJurKlWMViJB1p8PlRS9YRsjrw&s=10"
                                       }
                                 """
                             )

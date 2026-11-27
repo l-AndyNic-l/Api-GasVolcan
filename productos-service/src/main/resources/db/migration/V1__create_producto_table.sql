@@ -10,6 +10,7 @@ CREATE TABLE producto (
                           despacho VARCHAR(255) NOT NULL,
                           formato VARCHAR(255) NOT NULL,
                           informacion_adicional VARCHAR(255),
+                          img VARCHAR(255) NOT NULL,
 
                           CONSTRAINT uk_producto_sku UNIQUE (sku)
 );
