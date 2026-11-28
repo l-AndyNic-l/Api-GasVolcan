@@ -193,6 +193,12 @@ public class UsuarioController {
                     description = "No autorizado. Debes enviar un token JWT válido en el header Authorization",
                     content = @Content
             ),
+
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "El correo ya se encuentra registrado, intenta con otro.",
+                    content = @Content
+            )
     })
     public ResponseEntity<?> registrarUsuario(
             @Valid
@@ -326,6 +332,12 @@ public class UsuarioController {
                     description = "No autorizado. Debes enviar un token JWT válido en el header Authorization",
                     content = @Content
             ),
+
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "El correo ya se encuentra registrado, intenta con otro.",
+                    content = @Content
+            )
     })
     public ResponseEntity<?> actualizarUsuario(
             @Parameter(description = "ID del usuario a actualizar", example = "1", required = true)

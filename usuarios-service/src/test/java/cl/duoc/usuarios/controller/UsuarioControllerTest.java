@@ -36,6 +36,7 @@ public class UsuarioControllerTest {
     @Test
     @DisplayName("Registrar usuario: debe retornar 201 y el usuario creado")
     void registrarUsuario() throws Exception {
+
         // Arrange:
         Usuario usuario = UsuarioTestData.crearUsuarioValido();
         usuario.setId(1L);
@@ -55,6 +56,7 @@ public class UsuarioControllerTest {
     @Test
     @DisplayName("Login: debe retornar el token cuando las credenciales son válidas")
     void login() throws Exception {
+
         // Arrange:
         Usuario usuario = UsuarioTestData.crearUsuarioValido();
         usuario.setId(1L);

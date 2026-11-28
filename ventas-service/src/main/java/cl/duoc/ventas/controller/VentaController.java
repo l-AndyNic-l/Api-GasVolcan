@@ -92,8 +92,9 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00",
-                                            "idUsuario": 1
+                                            "fecha_venta": "2024-05-20T14:30:00",
+                                            "id_usuario": 1,
+                                            "estado": "Pagado"
                                         }
                                     """
                             )
@@ -156,8 +157,9 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00",
-                                            "idUsuario": 1
+                                            "fecha_venta": "2024-05-20T14:30:00",
+                                            "id_usuario": 1,
+                                            "estado": "Pagado"
                                         }
                                     """
                             )
@@ -191,8 +193,9 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 500,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00",
-                                            "idUsuario": 1
+                                            "fecha_venta": "2024-05-20T14:30:00",
+                                            "id_usuario": 1,
+                                            "estado": "Pagado"
                                         }
                                 """
                             )
@@ -270,8 +273,9 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 680,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00",
-                                            "idUsuario": 1
+                                            "fecha_venta": "2024-05-20T14:30:00",
+                                            "id_usuario": 1,
+                                            "estado": "Pagado"
                                         }
                                     """
                             )
@@ -318,8 +322,9 @@ public class VentaController {
                                             "iva": 1900,
                                             "descuento": 680,
                                             "total": 11400,
-                                            "fechaVenta": "2024-05-20T14:30:00",
-                                            "idUsuario": 1
+                                            "fecha_venta": "2024-05-20T14:30:00",
+                                            "id_usuario": 1,
+                                            "estado": "Pagado"
                                         }
                                 """
                             )

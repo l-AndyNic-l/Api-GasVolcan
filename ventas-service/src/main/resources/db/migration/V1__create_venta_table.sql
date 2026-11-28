@@ -5,5 +5,6 @@ CREATE TABLE venta (
                        descuento INT NOT NULL CHECK (descuento >= 0),
                        total INT NOT NULL CHECK (total >= 0),
                        fecha_venta DATETIME(6) NOT NULL,
-                       id_usuario INT NOT NULL
+                       id_usuario INT NOT NULL,
+                       estado VARCHAR(255) NOT NULL
 );

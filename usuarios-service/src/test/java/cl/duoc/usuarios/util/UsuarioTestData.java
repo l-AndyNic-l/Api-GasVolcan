@@ -10,8 +10,9 @@ public class UsuarioTestData {
     public static Usuario crearUsuarioValido() {
         Usuario u = new Usuario();
 
-        u.setRut(String.valueOf(faker.number().numberBetween(10000000, 99999999)));
-        u.setDv_rut(faker.regexify("[0-9K]"));
+        int rut = faker.number().numberBetween(10000000, 99999999);
+        u.setRut(String.valueOf(rut));
+        u.setDv_rut(generarDvAleatorio());
         u.setNombre(faker.name().firstName());
         u.setApellido(faker.name().lastName());
         u.setTelefono("9" + faker.number().digits(8));
@@ -22,8 +23,13 @@ public class UsuarioTestData {
         u.setTipo_cliente("Estándar");
         u.setFrecuencia_compra("Semanal");
         u.setLocal_comercial("Sucursal " + faker.address().cityName());
-        u.setEstado_usuario("Activo");
+        u.setTipo_usuario("Cliente");
 
         return u;
+    }
+
+    private static String generarDvAleatorio() {
+        int dv = faker.number().numberBetween(1, 11); // 1 a 10 inclusive
+        return dv == 10 ? "K" : String.valueOf(dv);
     }
 }

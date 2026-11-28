@@ -82,8 +82,8 @@ public class ProductoController {
                                     name = "Producto encontrado",
                                     value = """
                                         {
-                                            "id": 1,
-                                            "sku": "ABS-001",
+                                            "id": 21,
+                                            "sku": "ABS-021",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Abastible 5kg",
                                             "descripcion": "Cilindro de gas de 5kg de la marca Abastible.",
@@ -112,7 +112,7 @@ public class ProductoController {
             )
     })
     public EntityModel<Producto> obtenerProducto(
-            @Parameter(description = "ID del producto a buscar", example = "1", required = true)
+            @Parameter(description = "ID del producto a buscar", example = "21", required = true)
             @PathVariable Long id
     ) {
         Producto producto = productoService.getOne(id);
@@ -144,8 +144,8 @@ public class ProductoController {
                                     name = "Producto creado",
                                     value = """
                                         {
-                                            "id": 1,
-                                            "sku": "ABS-001",
+                                            "id": 21,
+                                            "sku": "ABS-021",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Abastible 5kg",
                                             "descripcion": "Cilindro de gas de 5kg de la marca Abastible.",
@@ -178,6 +178,12 @@ public class ProductoController {
                     responseCode = "403",
                     description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "El sku ya se encuentra registrado, intenta con otro.",
+                    content = @Content
             )
     })
     public ResponseEntity<?> registrarProducto(
@@ -191,7 +197,7 @@ public class ProductoController {
                                     name = "Ejemplo de creación",
                                     value = """
                                         {
-                                            "sku": "ABS-001",
+                                            "sku": "ABS-021",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Abastible 5kg",
                                             "descripcion": "Cilindro de gas de 5kg de la marca Abastible.",
@@ -250,7 +256,7 @@ public class ProductoController {
             )
     })
     public ResponseEntity<?> borrarProducto(
-            @Parameter(description = "ID del producto a eliminar", example = "1", required = true)
+            @Parameter(description = "ID del producto a eliminar", example = "21", required = true)
             @PathVariable Long id
     ) {
         productoService.delete(id);
@@ -274,8 +280,8 @@ public class ProductoController {
                                     name = "Producto actualizado",
                                     value = """
                                         {
-                                            "id": 1,
-                                            "sku": "ABS-001",
+                                            "id": 21,
+                                            "sku": "ABS-021",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Lipigas 5kg",
                                             "descripcion": "Cilindro de gas de 5kg de la marca Abastible.",
@@ -313,10 +319,16 @@ public class ProductoController {
                     responseCode = "403",
                     description = "Acceso denegado. No tienes permisos para este recurso.",
                     content = @Content
+            ),
+
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "El sku ya se encuentra registrado, intenta con otro.",
+                    content = @Content
             )
     })
     public ResponseEntity<?> actualizarProducto(
-            @Parameter(description = "ID del producto a actualizar", example = "1", required = true)
+            @Parameter(description = "ID del producto a actualizar", example = "21", required = true)
             @PathVariable Long id,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "Datos del producto actualizados",
@@ -327,11 +339,11 @@ public class ProductoController {
                                     name = "Ejemplo de actualización",
                                     value = """
                                       {
-                                            "sku": "ABS-001",
+                                            "sku": "ABS-021",
                                             "categoria": "Gas",
                                             "nombre": "Cilindro Lipigas 5kg",
                                             "descripcion": "Cilindro de gas de 5kg de la marca Abastible.",
-                                            "precio": 11000,
+                                            "precio": 15000,
                                             "marca": "Abastible",
                                             "stock": 10,
                                             "despacho": "Domicilio",
