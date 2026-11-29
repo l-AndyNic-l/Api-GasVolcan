@@ -34,7 +34,7 @@ public class UsuarioControllerTest {
     private JwtUtil jwtUtil;
 
     @Test
-    @DisplayName("Registrar usuario: debe retornar 201 y el usuario creado")
+    @DisplayName("Crear usuario: debe retornar 201 y el usuario creado")
     void registrarUsuario() throws Exception {
 
         // Arrange:

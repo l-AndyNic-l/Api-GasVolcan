@@ -46,8 +46,7 @@ public class UsuarioService {
             usuario.setClave(passwordEncoder.encode(usuario.getClave()));
 
         } else {
-            usuario.setClave(usuarioActualizado.getClave()
-            );
+            usuario.setClave(usuarioActualizado.getClave());
         }
         return usuarioRepository.save(usuario);
     }
